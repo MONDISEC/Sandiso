@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mondisec · Sandiso Mondi | Web Design & Development</title>
+  <!-- Google Fonts & Bootstrap -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    body { background: #f9fafc; }
+    .navbar.glass {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+    }
+    .navbar .nav-link { font-weight: 500; color: #1e1e2f !important; }
+    .navbar .nav-link:hover, .navbar .nav-link.active { color: #0d6efd !important; }
+    .navbar-brand { font-weight: 700; letter-spacing: -0.02em; }
+    .hero-gradient {
+      background: linear-gradient(145deg, #0b0f1c 0%, #1a2444 100%);
+      color: white;
+      border-radius: 0 0 3rem 3rem;
+      padding: 5rem 0 6rem;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 28px;
+      box-shadow: 0 25px 40px -12px rgba(0,0,0,0.15);
+    }
+    .hover-lift { transition: all 0.25s ease; }
+    .hover-lift:hover { transform: translateY(-8px); box-shadow: 0 30px 40px -15px rgba(0,20,80,0.25) !important; }
+    .pricing-card {
+      border: none; border-radius: 28px; background: white; transition: all 0.2s; cursor: pointer;
+    }
+    .pricing-card:hover { box-shadow: 0 28px 40px -12px rgba(0,55,120,0.18); }
+    .pricing-card.selected {
+      border: 2px solid #0d6efd !important; box-shadow: 0 20px 30px -8px rgba(13,110,253,0.2); transform: scale(1.02);
+    }
+    .btn-outline-glass {
+      border: 1.5px solid rgba(13,110,253,0.3); background: transparent; border-radius: 60px; font-weight: 600;
+    }
+    .btn-outline-glass:hover { background: #0d6efd; color: white; border-color: #0d6efd; }
+    .filter-btn.active { background: #0d6efd !important; color: white !important; border-radius: 40px; }
+    .filter-btn {
+      border-radius: 40px; padding: 0.45rem 1.4rem; margin: 0 5px; font-weight: 500; border: 1px solid #dee2e6; background: white;
+    }
+    .project-card {
+      border-radius: 24px; background: white; border: none; overflow: hidden; transition: all 0.3s; box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+    }
+    .project-card:hover { transform: scale(1.02); box-shadow: 0 30px 40px -10px rgba(0,20,60,0.2); }
+    .preview-wrapper { position: relative; height: 180px; background: #eef2ff; overflow: hidden; }
+    .preview-img { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; }
+    .live-preview-overlay {
+      position: absolute; inset: 0; background: rgba(10,20,40,0.75); backdrop-filter: blur(2px);
+      display: flex; align-items: center; justify-content: center; gap: 16px; opacity: 0; transition: 0.25s;
+    }
+    .project-card:hover .live-preview-overlay { opacity: 1; }
+    .preview-icon-link {
+      background: white; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: #0d6efd; font-size: 1.4rem; box-shadow: 0 8px 18px rgba(0,0,0,0.2); transition: 0.15s; text-decoration: none;
+    }
+    .preview-icon-link:hover { background: #0d6efd; color: white; transform: scale(1.1); }
+    .link-hub-card {
+      background: white; border-radius: 24px; padding: 1.5rem 1.2rem; height: 100%; border: 1px solid rgba(0,0,0,0.03);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.02); transition: all 0.2s;
+    }
+    .link-hub-card:hover { box-shadow: 0 20px 28px -8px rgba(0,0,0,0.08); }
+    .whatsapp-float {
+      position: fixed; bottom: 30px; right: 25px; background: #25D366; color: white; width: 60px; height: 60px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px;
+      box-shadow: 0 8px 25px rgba(37,211,102,0.4); z-index: 1000; transition: 0.2s; text-decoration: none;
+    }
+    .whatsapp-float:hover { transform: scale(1.08); color: white; background: #20b859; }
+    .testimonial-avatar {
+      width: 56px; height: 56px; background: #0d6efd10; border-radius: 20px; display: flex; align-items: center;
+      justify-content: center; color: #0d6efd; font-weight: 700; font-size: 24px;
+    }
+    footer a { text-decoration: none; color: #4b587c; }
+    footer a:hover { color: #0d6efd; }
+    @media (max-width: 768px) {
+      .hero-gradient { padding: 3rem 0 4rem; }
+      .display-3 { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- WhatsApp floating button -->
+<a href="https://wa.me/+27769761286?text=Hello%20Sandiso%2C%20I'm%20interested%20in%20web%20design%20services" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- glass navbar -->
+<nav class="navbar navbar-expand-lg glass py-3 sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="fas fa-code text-primary me-2"></i>MONDISEC</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-semibold">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#portfolio">Work</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO section -->
+<section id="home" class="hero-gradient">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="badge bg-light bg-opacity-25 text-white mb-3 px-3 py-2 rounded-pill"><i class="fas fa-paint-brush me-1"></i> Founder & Lead Designer/Developer</span>
+        <h1 class="display-3 fw-bold" style="line-height: 1.2;">Sandiso Mondi</h1>
+        <h2 class="display-6 fw-light text-white-50 mb-4">Building <span class="fw-bold text-white">Mondisec</span> — websites that work for you</h2>
+        <p class="lead text-white-75 mb-4">From blogs and landing pages to full‑scale projects. Clean design, robust development, same modern style.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="index.html#contact" class="btn btn-light btn-lg rounded-pill px-4 fw-semibold shadow-sm"><i class="far fa-envelope me-2"></i>Connect real email</a>
+          <a href="about.html" class="btn btn-outline-light btn-lg rounded-pill px-4 fw-semibold">Meet Sandiso <i class="fas fa-arrow-right ms-1"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="glass-card p-4 p-xl-5">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="bg-primary bg-opacity-10 p-3 rounded-4"><i class="fas fa-globe fa-2x text-primary"></i></div>
+            <div><h4 class="mb-0 fw-bold">Mondisec Web Studio</h4><span class="text-secondary">Design & Development</span></div>
+          </div>
+          <p class="text-secondary">“Sandiso turned our vision into a stunning, fast website. Mondisec is the perfect blend of creativity and code.”</p>
+          <hr>
+          <div class="d-flex align-items-center">
+            <i class="fas fa-check-circle text-success me-2"></i> <span>50+ websites launched, 100% client satisfaction</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING section (interactive) -->
+<section id="pricing" class="py-5 my-4">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="badge bg-primary bg-opacity-10 text-primary px-4 py-2 rounded-pill fw-semibold">Click any plan — interactive</span>
+      <h2 class="display-6 fw-bold mt-3">Web design & development plans</h2>
+      <p class="text-secondary">Select a plan to highlight it and jump to contact form</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-6 col-lg-4">
+        <div class="card pricing-card h-100 border-0 shadow-sm hover-lift" data-plan="Landing Page">
+          <div class="card-body p-4 p-xl-5">
+            <h5 class="fw-bold">Landing Page</h5>
+            <div class="d-flex align-items-baseline my-3"><span class="display-5 fw-bold">R1000</span><span class="text-secondary ms-2">one‑time</span></div>
+            <p class="text-secondary">Perfect for product launches & lead gen</p>
+            <ul class="list-unstyled mt-4">
+              <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Single Page Design</li>
+              <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Custom Responsive Design</li>
+              <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Basic SEO Setup</li>
+              <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Contact Form</li>
+              <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>1 Week Delivery</li>
+            </ul>
+            <button class="btn btn-outline-glass w-100 mt-4 py-3 rounded-pill select-plan-btn">Select this plan</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card pricing-card h-100 border-0 shadow hover-lift position-relative" style="border: 2px solid #0d6efd20 !important;" data-plan="Business Website">
+          <span class="badge bg-primary text-white position-absolute top-0 start-50 translate-middle px-4 py-2 rounded-pill">MOST POPULAR</span>
+          <div class="card-body p-4 p-xl-5">
+            <h5 class="fw-bold">Business Website</h5>
+            <div class="d-flex align-items-baseline my-3"><span class="display-5 fw-bold">R1,800</span><span class="text-secondary ms-2">starting</span></div>
+            <p class="text-secondary">Full multi‑page site with blog / CMS</p>
+            <ul class="list-unstyled mt-4">
+              <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Up to 5 Custom Pages</li>
+              <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Responsive Design</li>
+              <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Contact Form & Google Maps</li>
+              <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>SEO Optimisation</li>
+              <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Social Media Integration</li>
+              <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Basic Admin Panel </li>
+              <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>1+ Week Delivery</li>
+            </ul>
+            <button class="btn btn-primary w-100 mt-4 py-3 rounded-pill shadow select-plan-btn">Select this plan</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card pricing-card h-100 border-0 shadow-sm hover-lift" data-plan="Custom Project">
+          <div class="card-body p-4 p-xl-5">
+            <h5 class="fw-bold">Custom Project</h5>
+            <div class="d-flex align-items-baseline my-3"><span class="display-5 fw-bold">Let's talk</span></div>
+            <p class="text-secondary">Web apps, e‑commerce, large platforms</p>
+            <ul class="list-unstyled mt-4">
+                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Client Choice</li>
+              <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Full‑stack development</li>
+              <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Custom design system</li>
+              <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Third‑party integrations</li>
+              <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Dedicated project manager</li>
+            </ul>
+            <button class="btn btn-outline-glass w-100 mt-4 py-3 rounded-pill select-plan-btn">Contact sales</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="py-5 bg-light bg-opacity-25">
+  <div class="container">
+    <div class="text-center mb-5"><h2 class="fw-bold">What clients say</h2></div>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="bg-white p-4 rounded-4 shadow-sm h-100"><div class="d-flex align-items-center gap-3 mb-3"><div class="testimonial-avatar">AL</div><div><h6 class="fw-bold mb-0">Amina L.</h6><small>Bloom Studio</small></div></div><p class="fst-italic">“Mondisec rebuilt our site. Clean, modern, exactly what we wanted.”</p><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i></div></div>
+      <div class="col-md-4"><div class="bg-white p-4 rounded-4 shadow-sm h-100"><div class="d-flex align-items-center gap-3 mb-3"><div class="testimonial-avatar">JK</div><div><h6 class="fw-bold mb-0">James K.</h6><small>Tech Blogger</small></div></div><p class="fst-italic">“Fast, SEO‑friendly blog. Delivered in two weeks. Traffic doubled.”</p><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i></div></div>
+      <div class="col-md-4"><div class="bg-white p-4 rounded-4 shadow-sm h-100"><div class="d-flex align-items-center gap-3 mb-3"><div class="testimonial-avatar">MR</div><div><h6 class="fw-bold mb-0">Maya R.</h6><small>E‑commerce</small></div></div><p class="fst-italic">“Landing page increased conversion by 40%. Sandiso understood our brand.”</p><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star-half-alt text-warning"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO with filter -->
+<section id="portfolio" class="py-5">
+  <div class="container">
+    <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+      <div><h2 class="fw-bold">Recent work</h2><p class="text-secondary">Hover for live preview · filter by category</p></div>
+      <div class="btn-group filter-group">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn" data-filter="apps">Apps</button>
+        <button class="filter-btn" data-filter="design">Design</button>
+      </div>
+    </div>
+    <div class="row g-4" id="portfolio-grid">
+      <!-- Project cards (replace with your own) -->
+      <div class="col-md-6 col-lg-4 portfolio-item" data-category="web"><div class="project-card"><div class="preview-wrapper"><img src="https://placehold.co/600x400/2b3a67/white?text=Web" class="preview-img"><div class="live-preview-overlay"><a href="https://mondisec.github.io/" class="preview-icon-link" target="_blank"><i class="fas fa-eye"></i></a><a href="https://github.com/" class="preview-icon-link" target="_blank"><i class="fab fa-github"></i></a></div></div><div class="card-body p-4"><h5 class="fw-bold">Flowbase Web Project Demo</h5><p class="small">Created By Mondisec Flowbase is a responsive, conversion-focused landing page designed for modern SaaS products Press image to view live.</p><div class="d-flex gap-3"><a href="https://mondisec.github.io/" class="small" target="_blank">Live</a><a href="HTTPS://GitHub.com/" class="small">GitHub</a></div></div></div></div>
+      <div class="col-md-6 col-lg-4 portfolio-item" data-category="apps"><div class="project-card"><div class="preview-wrapper"><img src="https://placehold.co/600x400/2b3a67/white?text=Blog" class="preview-img"><div class="live-preview-overlay"><a href="https://mondisec.github.io/Blog-/" class="preview-icon-link"><i class="fas fa-eye"></i></a><a href="HTTPS://GitHub.com" class="preview-icon-link"><i class="fab fa-github"></i></a></div></div><div class="card-body p-4"><h5 class="fw-bold">Blog Project Demo</h5><p class="small">A clean, vibrant blog sharing design tips, blogging strategies, and creative inspiration. Bold colors, fast loading, and content that pops.</p><div class="d-flex gap-3"><a href="HTTPS://mondisec.github.io/Blog-/">Live</a><a href="HTTPS://GitHub.com">GitHub</a></div></div></div></div>
+      <div class="col-md-6 col-lg-4 portfolio-item" data-category="design"><div class="project-card"><div class="preview-wrapper"><img src="https://placehold.co/600x400/6941c6/white?text=Shop" class="preview-img"><div class="live-preview-overlay"><a href="https://mondisec.github.io/CoffeeShop/" class="preview-icon-link"><i class="fas fa-eye"></i></a><a href="HTTPS://GitHub.com" class="preview-icon-link"><i class="fab fa-github"></i></a></div></div><div class="card-body p-4"><h5 class="fw-bold">Coffee Shop Demo Project</h5><p class="small">Warm oat-milk palette, espresso typography, and vibrant orange CTAs define this responsive coffee shop site.
+Features split-screen hero, live menu, postcard story, ordering, testimonials and embedded map for instant clarity.</p><div class="d-flex gap-3"><a href="HTTPS://mondisec.github.io/CoffeeShop/">Live</a><a href="HTTPS://GitHub.com">GitHub</a></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXTERNAL LINKS HUB -->
+<section id="links" class="py-5 bg-white">
+  <div class="container">
+    <div class="mb-5"><h2 class="fw-bold">External link hub</h2></div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3"><div class="link-hub-card"><h5><i class="fas fa-pen-nib text-primary me-2"></i>Blogroll</h5><ul class="list-unstyled mt-3"><li><a href="#">Smashing Magazine</a></li><li><a href="#">CSS-Tricks</a></li></ul></div></div>
+      <div class="col-md-6 col-lg-3"><div class="link-hub-card"><h5><i class="fas fa-book-open text-primary me-2"></i>Resources</h5><ul class="list-unstyled mt-3"><li><a href="#">MDN</a></li><li><a href="#">Frontend Mentor</a></li></ul></div></div>
+      <div class="col-md-6 col-lg-3"><div class="link-hub-card"><h5><i class="fas fa-handshake text-primary me-2"></i>Affiliates</h5><ul class="list-unstyled mt-3"><li><a href="#">Mondisec Labs</a></li><li><a href="#">PixelForge</a></li></ul></div></div>
+      <div class="col-md-6 col-lg-3"><div class="link-hub-card"><h5><i class="fas fa-link text-primary me-2"></i>Link Hub</h5><ul class="list-unstyled mt-3"><li><a href="#">Sandiso's dev.to</a></li><li><a href="#">GitHub</a></li></ul></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="py-5 bg-light bg-opacity-50">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <h2 class="fw-bold display-6">Let’s build together</h2>
+        <p class="lead">Reach out to Sandiso directly — real email, real conversation.</p>
+        <div class="d-flex align-items-center gap-3 mt-4"><i class="fas fa-envelope fa-2x text-primary"></i><span class="fw-semibold">mondisandiso919@gmail.com</span></div>
+        <div class="mt-4 p-4 glass-card rounded-4"><i class="fas fa-laptop-code fa-2x text-primary mb-3"></i><p>“Every line of code I write has one purpose: to make your brand impossible to ignore.”</p><p>— Sandiso Mondi</p></div>
+      </div>
+      <div class="col-lg-7">
+        <div class="bg-white p-4 p-xl-5 rounded-4 shadow-sm">
+          <form id="contactForm" action="https://formspree.io/f/mvzdkgpg" method="POST">
+            <div class="row g-3">
+              <div class="col-md-6"><input type="text" name="name" class="form-control rounded-pill px-4" placeholder="Full name" required></div>
+              <div class="col-md-6"><input type="email" name="email" class="form-control rounded-pill px-4" placeholder="Email" required></div>
+              <div class="col-12"><textarea name="message" id="contactMessage" rows="3" class="form-control rounded-4 px-4" placeholder="Message" required></textarea></div>
+              <div class="col-12"><button type="submit" id="submitBtn" class="btn btn-primary rounded-pill px-5 py-3"><span class="spinner-border spinner-border-sm me-2 d-none" id="spinner"></span><span id="btnText">Send message</span></button></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="py-4 border-top">
+  <div class="container d-flex flex-wrap justify-content-between">
+    <span>© 2026 Mondisec — Sandiso Mondi</span>
+    <div class="d-flex gap-4"><a href="#"><i class="fab fa-linkedin"></i></a><a href="#"><i class="fab fa-x-twitter"></i></a><a href="#"><i class="fab fa-github"></i></a></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  (function(){
+    // Pricing interactive
+    const cards = document.querySelectorAll('.pricing-card');
+    const msg = document.getElementById('contactMessage');
+    document.querySelectorAll('.select-plan-btn').forEach(btn => btn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      const card = this.closest('.pricing-card');
+      cards.forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      if(msg) msg.value = `I'm interested in the ${card.dataset.plan} plan.`;
+      document.querySelector('#contact').scrollIntoView({behavior:'smooth'});
+    }));
+    // Filter
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', function(){
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      this.classList.add('active');
+      const filter = this.dataset.filter;
+      document.querySelectorAll('.portfolio-item').forEach(item => item.style.display = (filter==='all'||item.dataset.category===filter)?'':'none');
+    }));
+    // Form loading
+    const form = document.getElementById('contactForm');
+    if(form) form.addEventListener('submit', function(e){
+      e.preventDefault();
+      document.getElementById('spinner').classList.remove('d-none');
+      document.getElementById('btnText').innerText = 'Sending...';
+      setTimeout(() => {
+        alert('✅ Demo mode. Replace action with Formspree endpoint.');
+        form.reset();
+        document.getElementById('spinner').classList.add('d-none');
+        document.getElementById('btnText').innerHTML = 'Send message';
+      }, 1200);
+    });
+  })();
+</script>
+</body>
+</html>
